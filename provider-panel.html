@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SnapChore — Provider Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+<link rel="stylesheet" href="provider-panel.css">
+
+</head>
+<div class="customer-app-shell">
+<div class="sidebar" id="sidebar">
+    <div class="brand">
+        <div class="brand-mark">
+            <i class="fa-solid fa-broom-ball" style="color:#fff;"></i>
+        </div>
+        <div>
+            <div class="brand-name">SnapChore</div>
+            <div class="brand-tag">Provider</div>
+        </div>
+    </div>
+
+    <div class="nav-group">
+        <div class="nav-label">Main</div>
+        <div class="nav-item active" data-view="dashboard">
+            <i class="fas fa-chart-line"></i> Dashboard
+        </div>
+        <div class="nav-item" data-view="bookings">
+            <i class="fas fa-bookmark"></i> My Bookings
+            <span class="badge" id="pending-badge">0</span>
+        </div>
+        <div class="nav-item" data-view="reviews">
+            <i class="fas fa-star"></i> Reviews
+        </div>
+    </div>
+
+    <div class="nav-group">
+        <div class="nav-label">Settings</div>
+        <div class="nav-item" data-view="profile">
+            <i class="fas fa-user"></i> My Profile
+        </div>
+        <div class="nav-item" data-view="availability">
+            <i class="fas fa-clock"></i> Availability
+        </div>
+        <div class="nav-item" data-view="settings">
+            <i class="fas fa-cog"></i> Settings
+        </div>
+    </div>
+
+    <div class="profile-chip">
+        <div class="avatar-sm" id="prov-initials">FE</div>
+        <div>
+            <div class="who" id="prov-name-chip">Fatima Electric Works</div>
+            <div class="role">Provider</div>
+        </div>
+        <button class="icon-btn" id="logout-btn" title="Log out" style="margin-left:auto;">
+            <i class="fas fa-right-from-bracket"></i>
+        </button>
+    </div>
+</div>
+<div class="main">
+    <div class="topbar">
+        <div class="page-heading">
+            <h1 id="page-title">Provider Dashboard</h1>
+            <div class="sub" id="page-sub">Manage your incoming service requests.</div>
+        </div>
+        <div class="topbar-right">
+            <a href="index.html#home" class="btn btn-ghost" style="text-decoration:none;">
+                <i class="fas fa-house"></i> Home
+            </a>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search bookings...">
+            </div>
+            <button class="icon-btn" aria-label="Notifications">
+                <i class="fas fa-bell"></i>
+                <div class="dot"></div>
+            </button>
+            <button class="icon-btn" id="menu-btn" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-top"><div class="stat-icon amber"><i class="fas fa-hourglass"></i></div></div>
+                <div class="stat-value" id="stat-pending">0</div>
+                <div class="stat-label">Pending Requests</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-top"><div class="stat-icon"><i class="fas fa-bolt"></i></div></div>
+                <div class="stat-value" id="stat-active">0</div>
+                <div class="stat-label">Active Jobs</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-top"><div class="stat-icon"><i class="fas fa-check-circle"></i></div></div>
+                <div class="stat-value" id="stat-completed">0</div>
+                <div class="stat-label">Completed This Month</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-top"><div class="stat-icon amber"><i class="fas fa-star"></i></div></div>
+                <div class="stat-value" id="stat-rating">—</div>
+                <div class="stat-label">Average Rating</div>
+            </div>
+        </div>
+
+        <div class="profile-panel" id="profile-panel">
+            <h2>My Provider Profile</h2>
+            <div class="profile-grid">
+                <div class="field"><label>Full name / Business name</label><input type="text" id="f-name" value="Fatima Electric Works"></div>
+                <div class="field"><label>Service category</label>
+                    <select id="f-category">
+                        <option>Electrician</option><option>Plumber</option><option>Home Cleaning</option>
+                        <option>AC Repair</option><option>Carpenter</option><option>Tutor</option>
+                    </select>
+                </div>
+                <div class="field"><label>Location</label><input type="text" id="f-location" value="Gulshan-e-Iqbal, Karachi"></div>
+                <div class="field"><label>Years of experience</label><input type="number" id="f-experience" value="6"></div>
+                <div class="field"><label>Price (starting, Rs)</label><input type="number" id="f-price" value="1500"></div>
+                <div class="field"><label>Rating</label><input type="text" id="f-rating" value="4.8 ★" disabled></div>
+                <div class="field full"><label>Bio / description</label><textarea id="f-bio" rows="3">Licensed electrician with 6+ years of residential and commercial wiring experience. Same-day service available.</textarea></div>
+            </div>
+            <div class="profile-actions">
+                <button class="btn btn-primary" id="save-profile-btn">Save changes</button>
+                <button class="btn btn-ghost" onclick="switchView('dashboard')">Cancel</button>
+            </div>
+        </div>
+        
+        <div id="bookings-section">
+            <div class="tabs-bar">
+                <div class="tabs" id="status-tabs">
+                    <div class="tab active" data-status="all">All <span class="count" id="count-all">0</span></div>
+                    <div class="tab" data-status="pending">Pending <span class="count" id="count-pending">0</span></div>
+                    <div class="tab" data-status="accepted">Accepted <span class="count" id="count-accepted">0</span></div>
+                    <div class="tab" data-status="inprogress">In Progress <span class="count" id="count-inprogress">0</span></div>
+                    <div class="tab" data-status="completed">Completed <span class="count" id="count-completed">0</span></div>
+                </div>
+                <button class="btn btn-ghost btn-sm" id="reset-data-btn">↺ Reset demo data</button>
+            </div>
+            <div class="tickets-grid" id="bookings-grid"></div>
+        </div>
+    </div>
+</div>
+</div>
+
+<div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toast-msg">Saved</span>
+</div>
+<div class="bg-ambient-layer">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+<script src="provider-panel.js"></script>
+
+</script>
+</body>
+</html>

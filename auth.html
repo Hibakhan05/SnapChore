@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In / Register | SnapChore</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="auth.css">
+</head>
+<body class="auth-page-body">
+
+<div class="bg-ambient"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+
+<!-- Minimal top bar so users can always get back home -->
+<div class="auth-topbar">
+    <a class="brand-wrapper" href="index.html">
+        <div class="brand-icon-box"><i class="fa-solid fa-broom-ball"></i></div>
+        <span class="brand-title">SnapChore</span>
+    </a>
+    <a href="index.html" class="btn btn-glass auth-home-link"><i class="fa-solid fa-house"></i> Home</a>
+</div>
+
+<div class="auth-page-wrap">
+
+    <div class="glass-modal-container" id="authBoxLayer">
+
+        <div class="auth-header">
+            <h3 id="authModalTitle">Welcome Back</h3>
+            <p class="auth-subtitle" id="authSubtitle">Sign in to continue to SnapChore</p>
+
+            <!-- Step 1: choose how you want to join -->
+            <div class="role-select-row" id="roleSelectRow" role="radiogroup" aria-label="Continue as">
+                <button type="button" class="role-pill active" id="roleCustomerBtn" data-role="customer" role="radio" aria-checked="true">
+                    <i class="fa-solid fa-user-group"></i>
+                    <span>Customer</span>
+                </button>
+                <button type="button" class="role-pill" id="roleProviderBtn" data-role="provider" role="radio" aria-checked="false">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <span>Provider</span>
+                </button>
+            </div>
+
+            <!-- Dual Option Navigation Strip -->
+            <div class="auth-tabs-nav">
+                <button class="auth-tab-btn active" id="tabLoginBtn">Sign In</button>
+                <button class="auth-tab-btn" id="tabRegisterBtn">Register</button>
+            </div>
+        </div>
+
+        <div class="auth-body">
+
+            <!-- 1. SIGN IN FORM PANEL BLOCK -->
+            <div id="loginFormContainer">
+                <form id="loginForm">
+                    <div class="form-floating-custom">
+                        <input type="email" id="loginEmail" class="form-control" placeholder="Email address" required>
+                        <i class="fa-solid fa-envelope input-icon"></i>
+                    </div>
+
+                    <div class="form-floating-custom">
+                        <input type="password" id="loginPassword" class="form-control" placeholder="Password" required>
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <button type="button" class="password-toggle-btn"><i class="fa-solid fa-eye"></i></button>
+                    </div>
+
+                    <button type="submit" class="btn-primary-custom" id="loginSubmitBtn">
+                        <span id="loginSubmitLabel">Sign In as Customer</span> <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                    </button>
+                </form>
+                <div class="switch-footer-link">
+                    Don't have an account yet? <a href="#" id="switchToRegisterLink">Create Account</a>
+                </div>
+            </div>
+
+            <!-- 2. REGISTER FORM PANEL BLOCK -->
+            <div id="registerFormContainer" class="d-none">
+                <form id="registerForm">
+                    <div class="form-floating-custom">
+                        <input type="text" id="regFullName" class="form-control" placeholder="Full Name" required>
+                        <i class="fa-solid fa-user input-icon"></i>
+                    </div>
+
+                    <div class="form-floating-custom">
+                        <input type="email" id="regEmail" class="form-control" placeholder="Email address" required>
+                        <i class="fa-solid fa-envelope input-icon"></i>
+                    </div>
+
+                    <div class="form-floating-custom">
+                        <input type="password" id="regPassword" class="form-control" placeholder="Minimum 6 Characters"
+                            required minlength="6">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <button type="button" class="password-toggle-btn"><i class="fa-solid fa-eye"></i></button>
+                    </div>
+
+                    <button type="submit" class="btn-primary-custom" id="registerSubmitBtn">
+                        <span id="registerSubmitLabel">Create Customer Account</span> <i class="fa-solid fa-user-plus"></i>
+                    </button>
+                </form>
+                <div class="switch-footer-link">
+                    Already registered? <a href="#" id="switchToLoginLink">Sign In</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="toast" id="toast"><i class="fa-solid fa-circle-check"></i><span id="toastMsg">Saved</span></div>
+<div class="bg-ambient-layer">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

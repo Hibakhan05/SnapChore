@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SnapChore — a modern service-booking platform connecting customers with verified local service providers.">
+<title>SnapChore | Book Trusted Local Services</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class="bg-ambient"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+
+<!-- ============ Navbar ============ -->
+<nav class="navbar" id="mainNavbar">
+    <div class="container">
+        <a class="brand-wrapper" href="#home">
+            <div class="brand-icon-box"><i class="fa-solid fa-broom-ball"></i></div>
+            <span class="brand-title">SnapChore</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#why-us" class="nav-link">Why Choose Us</a></li>
+            <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+            <li><a href="#services" class="nav-link">Services</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <div class="join-menu" id="joinMenu">
+                <button class="btn btn-list-gear join-toggle" id="joinToggle" type="button"
+                        aria-haspopup="true" aria-expanded="false">
+                    <i class="fa-solid fa-circle-plus"></i>
+                    <span>Join</span>
+                    <i class="fa-solid fa-chevron-down join-chevron" aria-hidden="true"></i>
+                </button>
+                <div class="join-dropdown" id="joinDropdown" role="menu" aria-hidden="true">
+                    <button class="join-option" type="button" role="menuitem" onclick="openAuthModal('customer')">
+                        <i class="fa-solid fa-user-group"></i>
+                        <span>Join as a Customer</span>
+                    </button>
+                    <button class="join-option" type="button" role="menuitem" onclick="openAuthModal('provider')">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <span>Join as a Provider</span>
+                    </button>
+                </div>
+            </div>
+            <div class="menu-toggle" id="menuToggle" role="button" tabindex="0" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ============ Hero ============ -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-text">
+            <span class="glass-badge"><i class="fa-solid fa-shield-check"></i> Verified Local Providers • Booked in Minutes</span>
+            <h1 class="hero-title">Local services,<br><span class="text-gradient">done right.</span></h1>
+            <p class="hero-subtitle">Skip the scattered WhatsApp messages and phone tag. Browse verified electricians, plumbers, cleaners, and tutors near you, and book a job in a few taps.</p>
+
+            <div class="hero-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="heroSearch" placeholder="Search 'electrician', 'home cleaning', 'AC repair'...">
+                <select id="heroCategory">
+                    <option value="all">All Categories</option>
+                    <option value="Electrician">Electrician</option>
+                    <option value="Plumber">Plumber</option>
+                    <option value="Home Cleaning">Home Cleaning</option>
+                    <option value="AC Repair">AC Repair</option>
+                    <option value="Carpenter">Carpenter</option>
+                    <option value="Tutor">Tutor</option>
+                </select>
+                <button onclick="scrollToServices()"><i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+
+            <div class="hero-cta-row">
+                <button class="btn btn-primary" onclick="scrollToServices()"><i class="fa-solid fa-compass"></i> Explore Services</button>
+                <button class="btn btn-glass" onclick="openAuthModal('provider')"><i class="fa-regular fa-circle-plus"></i> Become a Provider</button>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat-box"><div class="num emerald">1,200+</div><div class="lbl">Bookings Completed</div></div>
+                <div class="stat-box"><div class="num amber">340+</div><div class="lbl">Verified Providers</div></div>
+                <div class="stat-box"><div class="num">4.8 ★</div><div class="lbl">Average Rating</div></div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="floating-chip chip-1">
+                <div class="chip-avatar" style="background:#10B981;"><i class="fa-solid fa-check"></i></div>
+                <div class="chip-text"><b>Booking Accepted</b><span>Provider on the way</span></div>
+            </div>
+            <div class="floating-chip chip-2">
+                <div class="chip-avatar" style="background:#F59E0B;"><i class="fa-solid fa-star"></i></div>
+                <div class="chip-text"><b>5.0 Rating</b><span>124 completed jobs</span></div>
+            </div>
+            <div class="showcase-ticket">
+                <div class="showcase-top">
+                    <div class="showcase-row">
+                        <div class="showcase-id">#SC-4KX2-0931</div>
+                        <div class="showcase-pill">Accepted</div>
+                    </div>
+                    <div class="showcase-provider">
+                        <div class="showcase-avatar"><i class="fa-solid fa-bolt"></i></div>
+                        <div>
+                            <div class="showcase-name">Fatima Electric Works</div>
+                            <div class="showcase-sub">Electrician · Gulshan-e-Iqbal, Karachi</div>
+                        </div>
+                    </div>
+                    <div class="showcase-desc">Switchboard repair booked for today, 3:00 PM. Provider verified, 6 years experience.</div>
+                </div>
+                <div class="showcase-perf">
+                    <div class="showcase-price">Rs 1,800</div>
+                    <button class="btn btn-primary">Track Booking</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ Why Choose Us ============ -->
+<section class="section" id="why-us">
+    <div class="container">
+        <div class="section-header">
+            <span class="glass-badge section-tag"><i class="fa-solid fa-sparkles"></i> Built for busy households</span>
+            <h2 class="section-title">Why People Choose SnapChore</h2>
+            <p class="section-desc">No more scattered WhatsApp numbers or guessing who's actually reliable. Every provider on SnapChore is verified and rated by real customers.</p>
+        </div>
+
+        <div class="value-grid">
+            <div class="value-card">
+                <div class="value-icon icon-emerald"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>Verified Providers</h3>
+                <p>Every provider is reviewed before they can accept bookings, so you always know who's coming to your door.</p>
+                <ul class="value-list">
+                    <li><i class="fa-solid fa-circle-check"></i> ID and experience checked</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Public rating history</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Transparent starting prices</li>
+                </ul>
+            </div>
+            <div class="value-card">
+                <div class="value-icon icon-amber"><i class="fa-solid fa-bolt"></i></div>
+                <h3>Book in Minutes</h3>
+                <p>Search a category, pick a provider, and submit a booking with your date, time, and job details — no back-and-forth calls.</p>
+                <ul class="value-list">
+                    <li><i class="fa-solid fa-circle-check"></i> Live booking status tracking</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Instant provider notifications</li>
+                    <li><i class="fa-solid fa-circle-check"></i> One dashboard for every request</li>
+                </ul>
+            </div>
+            <div class="value-card">
+                <div class="value-icon icon-blue"><i class="fa-solid fa-comments"></i></div>
+                <h3>Honest Reviews</h3>
+                <p>Only customers with a completed booking can leave a review, so ratings actually reflect the work that was done.</p>
+                <ul class="value-list">
+                    <li><i class="fa-solid fa-circle-check"></i> One review per completed job</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Star rating + written feedback</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Helps you pick the right provider</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ How It Works ============ -->
+<section class="section how-section" id="how-it-works">
+    <div class="container">
+        <div class="section-header">
+            <span class="glass-badge section-tag" style="border-color:rgba(245,158,11,0.4); color:var(--accent-amber-light);"><i class="fa-solid fa-route"></i> From search to done</span>
+            <h2 class="section-title">How SnapChore Works</h2>
+            <p class="section-desc">Every booking follows the same simple, trackable workflow.</p>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-num" style="background:var(--primary-emerald); box-shadow:0 0 16px var(--primary-emerald-glow);">1</div>
+                <h4>Search & Compare</h4>
+                <p>Browse providers by service category, location, price, and rating.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num" style="background:var(--accent-amber); box-shadow:0 0 16px var(--accent-amber-glow);">2</div>
+                <h4>Submit a Booking</h4>
+                <p>Pick a date, time, and describe the job — you get a unique booking ID instantly.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num" style="background:#0284C7; box-shadow:0 0 16px rgba(14,165,233,0.4);">3</div>
+                <h4>Provider Accepts</h4>
+                <p>The provider accepts the request, then moves it to In Progress once work begins.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num" style="background:#7C3AED; box-shadow:0 0 16px rgba(124,58,237,0.4);">4</div>
+                <h4>Complete & Review</h4>
+                <p>Once the job is marked Completed, you leave a 1–5 star review for the provider.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ Services / Providers ============ -->
+<section class="section" id="services">
+    <div class="container">
+        <div class="section-header">
+            <span class="glass-badge section-tag"><i class="fa-solid fa-list-check"></i> Popular right now</span>
+            <h2 class="section-title">Find a Provider Near You</h2>
+            <p class="section-desc">A snapshot of active providers across popular service categories.</p>
+        </div>
+
+        <div class="filter-row" id="filterRow">
+            <div class="filter-chip active" data-cat="all">All</div>
+            <div class="filter-chip" data-cat="Electrician">Electrician</div>
+            <div class="filter-chip" data-cat="Plumber">Plumber</div>
+            <div class="filter-chip" data-cat="Home Cleaning">Home Cleaning</div>
+            <div class="filter-chip" data-cat="AC Repair">AC Repair</div>
+            <div class="filter-chip" data-cat="Carpenter">Carpenter</div>
+            <div class="filter-chip" data-cat="Tutor">Tutor</div>
+        </div>
+
+        <div class="providers-grid" id="providersGrid"></div>
+    </div>
+</section>
+
+<!-- ============ CTA band ============ -->
+<section class="section" style="padding-top:0;">
+    <div class="cta-band">
+        <h2>Have a skill people need?</h2>
+        <p>Join SnapChore as a provider and start getting booked by customers near you — no more chasing leads on WhatsApp.</p>
+        <button class="btn btn-primary" onclick="openAuthModal('provider')"><i class="fa-solid fa-arrow-right"></i> Become a Provider</button>
+    </div>
+</section>
+
+<!-- ============ Footer ============ -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <a class="brand-wrapper" href="#home">
+                    <div class="brand-icon-box"><i class="fa-solid fa-broom-ball"></i></div>
+                    <span class="brand-title">SnapChore</span>
+                </a>
+                <p class="footer-desc">A modern service-booking platform connecting customers with verified local service providers — no more scattered WhatsApp messages.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Github"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <div class="footer-heading">Platform</div>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#why-us">Why Choose Us</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-heading">Trust & Safety</div>
+                <ul class="footer-links">
+                    <li><a href="#">Provider Verification</a></li>
+                    <li><a href="#">Booking Protection</a></li>
+                    <li><a href="#">Community Guidelines</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-heading">Stay Updated</div>
+                <p class="footer-desc" style="margin-bottom:8px;">Get notified when new providers join in your area.</p>
+                <div class="footer-subscribe">
+                    <input type="email" placeholder="you@example.com">
+                    <button class="btn btn-primary" onclick="showToast('Subscribed for updates')">Join</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2026 SnapChore. Built for Hackathon Task C.</div>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Support</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<div class="toast" id="toast"><i class="fa-solid fa-circle-check"></i><span id="toastMsg">Saved</span></div>
+<div class="bg-ambient-layer">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

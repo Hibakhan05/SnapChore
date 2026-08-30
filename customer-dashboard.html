@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapChore — Customer Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="customer-dashboard.css">
+
+</head>
+
+<body>
+
+
+    <div class="customer-app-shell">
+
+        <!-- ===== Sidebar ===== -->
+        <div class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">
+                    <i class="fa-solid fa-broom-ball" style="color:#fff;"></i>
+                </div>
+                <div>
+                    <div class="brand-name">SnapChore</div>
+                    <div class="brand-tag">Customer</div>
+                </div>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-label">Main</div>
+                <div class="nav-item active" data-view="dashboard">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </div>
+                <div class="nav-item" data-view="bookings">
+                    <i class="fas fa-bookmark"></i> My Bookings
+                    <span class="badge">3</span>
+                </div>
+                <div class="nav-item" data-view="saved">
+                    <i class="fas fa-heart"></i> Saved Providers
+                </div>
+                <div class="nav-item" data-view="reviews">
+                    <i class="fas fa-star"></i> My Reviews
+                </div>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-label">Settings</div>
+                <div class="nav-item" data-view="profile">
+                    <i class="fas fa-user"></i> My Profile
+                </div>
+                <div class="nav-item" data-view="preferences">
+                    <i class="fas fa-cog"></i> Preferences
+                </div>
+            </div>
+
+            <div class="profile-chip">
+                <div class="avatar-sm" id="cust-avatar-chip">AK</div>
+                <div>
+                    <div class="who" id="cust-name-chip">Amina Khan</div>
+                    <div class="role">Customer</div>
+                </div>
+                <button class="icon-btn" id="logout-btn" title="Log out" style="margin-left:auto;">
+                    <i class="fas fa-right-from-bracket"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== Main ===== -->
+        <div class="main">
+            <div class="topbar">
+                <div class="page-heading">
+                    <h1 id="page-title">Dashboard</h1>
+                    <div class="sub" id="page-sub">Welcome back, Amina. Here's your booking overview.</div>
+                </div>
+                <div class="topbar-right">
+                    <a href="index.html" class="btn btn-ghost" style="text-decoration:none;">
+                        <i class="fas fa-house"></i> Home
+                    </a>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Search bookings...">
+                    </div>
+                    <button class="icon-btn">
+                        <i class="fas fa-bell"></i>
+                        <div class="dot"></div>
+                    </button>
+                    <button class="icon-btn" id="menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="content">
+                <!-- Stats Grid -->
+                <div class="stats-grid" id="stats-section">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="stat-completed">8</div>
+                        <div class="stat-label">Completed Bookings</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon amber">
+                                <i class="fas fa-hourglass"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="stat-pending">3</div>
+                        <div class="stat-label">Pending Requests</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="stat-saved">12</div>
+                        <div class="stat-label">Saved Providers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon amber">
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">4.7</div>
+                        <div class="stat-label">Avg. Provider Rating</div>
+                    </div>
+                </div>
+
+                <!-- Profile Panel (Hidden) -->
+                <div class="profile-panel" id="profile-panel">
+                    <h2>My Profile</h2>
+                    <div class="profile-grid">
+                        <div class="field">
+                            <label>Full Name</label>
+                            <input type="text" id="f-name" value="Amina Khan">
+                        </div>
+                        <div class="field">
+                            <label>Email</label>
+                            <input type="email" value="amina.khan@email.com">
+                        </div>
+                        <div class="field">
+                            <label>Phone</label>
+                            <input type="text" value="+92 300 1234567">
+                        </div>
+                        <div class="field">
+                            <label>City</label>
+                            <input type="text" value="Karachi">
+                        </div>
+                        <div class="field">
+                            <label>Area/Location</label>
+                            <input type="text" value="Gulshan-e-Iqbal">
+                        </div>
+                        <div class="field">
+                            <label>Address</label>
+                            <input type="text" value="House 123, Block A">
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn btn-primary" id="save-profile-btn">Save Changes</button>
+                        <button class="btn btn-ghost">Cancel</button>
+                    </div>
+                </div>
+                <!-- Preferences Panel (Hidden) -->
+                <div class="profile-panel" id="preferences-panel">
+                    <h2>Preferences</h2>
+                    <div class="pref-row">
+                        <div>
+                            <div class="pref-title">Email Notifications</div>
+                            <div class="pref-desc">Booking updates and confirmations via email</div>
+                        </div>
+                        <label class="pref-switch">
+                            <input type="checkbox" id="pref-email">
+                            <span class="pref-slider"></span>
+                        </label>
+                    </div>
+                    <div class="pref-row">
+                        <div>
+                            <div class="pref-title">SMS Notifications</div>
+                            <div class="pref-desc">Get a text when a provider accepts or updates a booking</div>
+                        </div>
+                        <label class="pref-switch">
+                            <input type="checkbox" id="pref-sms">
+                            <span class="pref-slider"></span>
+                        </label>
+                    </div>
+                    <div class="pref-row">
+                        <div>
+                            <div class="pref-title">Push Notifications</div>
+                            <div class="pref-desc">Real-time alerts in your browser</div>
+                        </div>
+                        <label class="pref-switch">
+                            <input type="checkbox" id="pref-push">
+                            <span class="pref-slider"></span>
+                        </label>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn btn-primary" id="save-preferences-btn">Save Preferences</button>
+                    </div>
+                </div>
+
+                <!-- Bookings Section -->
+                <div id="bookings-section">
+                    <div class="tabs-bar">
+                        <div class="tabs" id="status-tabs">
+                            <div class="tab active" data-status="all">All <span class="count">(11)</span></div>
+                            <div class="tab" data-status="pending">Pending <span class="count">(3)</span></div>
+                            <div class="tab" data-status="accepted">Accepted <span class="count">(2)</span></div>
+                            <div class="tab" data-status="inprogress">In Progress <span class="count">(1)</span></div>
+                            <div class="tab" data-status="completed">Completed <span class="count">(5)</span></div>
+                        </div>
+                        <button class="btn btn-primary" id="new-booking-btn" type="button">
+                            <i class="fas fa-plus"></i> New Booking
+                        </button>
+                    </div>
+
+                    <div class="tickets-grid" id="bookings-grid"></div>
+                </div>
+
+                <!-- Saved Providers Section -->
+                <div id="saved-section" style="display:none;">
+                    <div class="tabs-bar">
+                        <h3 style="margin:0; font-family:var(--font-display); font-size:16px;">Your Saved Providers</h3>
+                        <button class="btn btn-primary">Browse More</button>
+                    </div>
+                    <div class="provider-grid" id="saved-grid"></div>
+                </div>
+
+                <!-- Reviews Section -->
+                <div id="reviews-section" style="display:none;">
+                    <div class="tabs-bar">
+                        <h3 style="margin:0; font-family:var(--font-display); font-size:16px;">Your Reviews</h3>
+                    </div>
+                    <div style="display:grid; gap:14px;" id="reviews-grid"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="modal-overlay" id="booking-modal" aria-hidden="true">
+
+    <div class="modal booking-modal">
+
+        <button
+            class="modal-close"
+            id="booking-modal-close"
+            type="button"
+            aria-label="Close">
+            &times;
+        </button>
+
+        <h2>New Booking</h2>
+
+        <form id="booking-form">
+
+            <div class="profile-grid">
+
+                <!-- Provider -->
+                <div class="field">
+                    <label for="booking-provider">
+                        Provider
+                    </label>
+
+                    <select id="booking-provider" required>
+                        <option value="">
+                            Loading providers...
+                        </option>
+                    </select>
+                </div>
+
+                <!-- Service -->
+                <div class="field">
+                    <label for="booking-service">
+                        Service
+                    </label>
+
+                    <input
+                        type="text"
+                        id="booking-service"
+                        placeholder="e.g. Electrician"
+                        required>
+                </div>
+
+                <!-- Date -->
+                <div class="field">
+                    <label for="booking-date">
+                        Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="booking-date"
+                        required>
+                </div>
+
+                <!-- Time -->
+                <div class="field">
+                    <label for="booking-time">
+                        Time
+                    </label>
+
+                    <input
+                        type="time"
+                        id="booking-time"
+                        required>
+                </div>
+
+                <!-- Location -->
+                <div class="field">
+                    <label for="booking-location">
+                        Location
+                    </label>
+
+                    <input
+                        type="text"
+                        id="booking-location"
+                        placeholder="Enter your location"
+                        required>
+                </div>
+
+                <!-- Price -->
+                <div class="field">
+                    <label for="booking-price">
+                        Budget (Rs)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="booking-price"
+                        min="0"
+                        placeholder="e.g. 2000"
+                        required>
+                </div>
+
+                <!-- Description -->
+                <div class="field full">
+                    <label for="booking-description">
+                        Job Details
+                    </label>
+
+                    <textarea
+                        id="booking-description"
+                        rows="3"
+                        placeholder="Describe what you need..."
+                        required></textarea>
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button
+                    class="btn btn-primary"
+                    type="submit">
+                    <i class="fas fa-check"></i>
+                    Submit Booking
+                </button>
+
+                <button
+                    class="btn btn-ghost"
+                    id="booking-cancel-btn"
+                    type="button">
+                    Cancel
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMsg">Saved</span>
+    </div>
+    <div class="bg-ambient-layer">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    <script src="customer-dashboard.js"></script>
+    </script>
+</body>
+
+</html>
